@@ -1,0 +1,15 @@
+# 2026-12-28 · Keep the privileged backup job separate from the unprivileged app.
+[Unit]
+Description=Save a compressed Food Rescue database snapshot
+After=mysql.service
+Requires=mysql.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/food-rescue/current/deploy/aws/backup.sh
+Nice=10
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups
+RestrictAddressFamilies=AF_UNIX

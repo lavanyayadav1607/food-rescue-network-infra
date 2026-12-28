@@ -1,0 +1,7 @@
+Fresh MySQL started on private loopback, ZIP extracted into a path containing a space.
+Fresh venv and dependencies installed. Invalid MySQL login left no .env.
+Automatic installation completed. 100 donations. MySQL setup password absent from .env.
+Rerun preserved generated settings, accounts and row counts.
+Second copy refused conflicting schemas before writing .env.
+Real HTTP server, health, React bundle and CSRF-protected admin and NGO sign-ins passed.
+Extracted test suite: 45 passed in 3.61s

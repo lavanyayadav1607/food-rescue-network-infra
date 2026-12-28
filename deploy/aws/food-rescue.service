@@ -1,0 +1,39 @@
+# 2026-12-28 · One worker shares the login window. Keep room for MySQL on
+# a micro. Gunicorn replaces failed workers, systemd recovers the master.
+[Unit]
+Description=Food Rescue Network web application
+After=mysql.service
+Wants=mysql.service
+StartLimitIntervalSec=0
+
+[Service]
+User=foodrescue
+Group=www-data
+RuntimeDirectory=food-rescue
+RuntimeDirectoryMode=0750
+WorkingDirectory=/opt/food-rescue/current
+EnvironmentFile=/etc/food-rescue/app.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+# 2026-12-28 · Gunicorn 27 attempted to write its optional management
+# socket under /nonexistent on boot. systemd already manages this process.
+ExecStart=/opt/food-rescue/venv/bin/gunicorn --no-control-socket --workers 1 --threads 3 --bind unix:/run/food-rescue/web.sock --umask 007 --timeout 45 --worker-tmp-dir /dev/shm 'app:create_app()'
+Restart=always
+RestartSec=5
+MemoryHigh=235M
+MemoryMax=300M
+TasksMax=32
+# 2026-12-28 · Both proxy and MySQL use local sockets. Block TCP and metadata
+# access from the web process. Only the runtime directory needs writes.
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+UMask=0007
+
+[Install]
+WantedBy=multi-user.target

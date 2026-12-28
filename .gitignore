@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.log
+.DS_Store
+node_modules/
+Demo Accounts.command
+# 2026-12-28 · This launcher's local encrypted account file is machine-specific.
+Cloud Accounts.command
+Food-Rescue-Network.zip
+# 2026-12-28 · Separate Git checkouts and assembled laptop builds must never
+# be recursively packed into the portable source archive.
+Repositories/
+build/

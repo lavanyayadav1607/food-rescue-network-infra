@@ -1,0 +1,10 @@
+# 2026-12-28 · Recover one missed nightly run on startup, after the database is ready.
+[Unit]
+Description=Nightly Food Rescue backup
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 Asia/Kolkata
+Persistent=true
+
+[Install]
+WantedBy=timers.target

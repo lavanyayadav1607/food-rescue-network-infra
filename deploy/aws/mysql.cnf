@@ -1,0 +1,13 @@
+# 2026-12-28 · This standalone demo has no replicas. Use a small InnoDB pool,
+# local sockets and a bounded connection count for the one-worker service and lab.
+[mysqld]
+skip-networking
+mysqlx=0
+skip-log-bin
+performance_schema=OFF
+max_connections=20
+table_open_cache=200
+innodb_buffer_pool_size=64M
+innodb_log_buffer_size=8M
+innodb_redo_log_capacity=64M
+temptable_max_ram=16M

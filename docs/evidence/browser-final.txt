@@ -1,0 +1,14 @@
+Guest 320 0
+Guest 375 0
+Guest 390 0
+Guest 768 0
+Guest 1024 0
+Guest 1161 0
+Guest 1200 0
+Guest 1280 0
+Guest 1366 0
+Guest 1440 0
+Homepage links 15
+Rendered charts 9
+Verified both zoom controls
+Errors []

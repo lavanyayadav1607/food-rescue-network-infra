@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Optional new dedicated Food Rescue host in an existing public subnet
+# 2026-12-28 · Existing production resources predate this template. Parameterize
+# deployment inputs and leave DNS untouched so a trial cannot divert vikrota.com.
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  PublicSubnet:
+    Type: AWS::EC2::Subnet::Id
+    Description: Select a subnet in the VPC with a route to an internet gateway.
+  KeyPair:
+    Type: AWS::EC2::KeyPair::KeyName
+  AdminIPv4:
+    Type: String
+    Default: ''
+    Description: Optional single operator IPv4 address. Leave blank to close SSH.
+    AllowedPattern: '^$|^([0-9]{1,3}\.){3}[0-9]{1,3}$'
+  UbuntuImage:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+Conditions:
+  Maintenance: !Not [!Equals [!Ref AdminIPv4, '']]
+Resources:
+  WebAccess:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Food Rescue web traffic
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+  # 2026-12-28 · Use a separate conditional rule to close SSH after rollout
+  # without replacing the instance or opening MySQL to the network.
+  MaintenanceAccess:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Maintenance
+    Properties:
+      GroupId: !Ref WebAccess
+      IpProtocol: tcp
+      FromPort: 22
+      ToPort: 22
+      CidrIp: !Sub '${AdminIPv4}/32'
+  Launch:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref UbuntuImage
+        InstanceType: t3a.micro
+        KeyName: !Ref KeyPair
+        CreditSpecification: { CpuCredits: standard }
+        MetadataOptions: { HttpTokens: required, HttpPutResponseHopLimit: 1 }
+        NetworkInterfaces:
+          - AssociatePublicIpAddress: false
+            DeviceIndex: 0
+            Groups: [!Ref WebAccess]
+            SubnetId: !Ref PublicSubnet
+        BlockDeviceMappings:
+          - DeviceName: /dev/sda1
+            Ebs: { VolumeSize: 12, VolumeType: gp3, Encrypted: true, DeleteOnTermination: true }
+  Host:
+    Type: AWS::EC2::Instance
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref Launch
+        Version: !GetAtt Launch.LatestVersionNumber
+      Tags:
+        - { Key: Name, Value: !Sub '${AWS::StackName}-web' }
+        - { Key: Project, Value: food-rescue-network }
+        - { Key: Schedule, Value: always-on }
+  Address:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref Host
+Outputs:
+  PublicIPv4:
+    Value: !Ref Address
+  WebInstance:
+    Value: !Ref Host

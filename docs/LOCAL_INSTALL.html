@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Rescue Network | Laptop installation and demonstration</title>
+<!-- 2026-12-28 · Printable A4 pages use only the included fonts and screenshots.
+     Keep download links live and setup commands selectable in START-HERE.pdf. -->
+<style>
+@font-face{font-family:DM;src:url('../app/static/fonts/dm-sans-latin-wght-normal.woff2');font-weight:100 1000}
+@font-face{font-family:Serif;src:url('../app/static/fonts/dm-serif-display-latin-400-normal.woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}html{background:#dce6de;color:#194b38;font:11pt/1.4 DM,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}article{margin:16px auto;background:#fffdf7;width:210mm;height:297mm;position:relative;padding:13mm 16mm 16mm;break-after:page}article:last-child{break-after:auto}
+@media print{article{margin:0}}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:9pt;letter-spacing:.055em}
+header{border-bottom:1px solid #c7d6c8;padding-bottom:3mm;font-weight:720}
+header strong{display:flex;align-items:center;gap:9px;font-size:12pt;letter-spacing:0}
+header img{width:31px}header span,.tag{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#7a472a}
+footer{position:absolute;bottom:9mm;left:16mm;right:16mm;padding-top:3mm;border-top:1px solid #c7d6c8;font-size:8.4pt;color:#536c60}
+h1,h2,h3,p{margin:0}h1{font:32pt/1.04 Serif;margin:5mm 0 2mm;letter-spacing:-.025em}h2{font:20pt/1.14 Serif;margin:6mm 0 2.5mm;letter-spacing:-.012em}h3{font-size:11.6pt;font-weight:750;margin:0 0 1mm}
+p,td,li{color:#314b40;font-size:10.8pt}p+p{margin-top:2mm}b,strong{color:#163f30}a{color:#245c3b;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:9.1pt;font-weight:500;letter-spacing:-.02em}pre{padding:3.5mm;margin:2.5mm 0 0;border-radius:2.5mm;line-height:1.6;background:#164632;color:#fffdf7}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 2mm}th{text-align:left;font-weight:740;font-size:8.2pt;color:#536c60;letter-spacing:.06em;text-transform:uppercase}th,td{border-bottom:1px solid #ccdad0;padding:2.5mm 1.5mm 2.5mm 0;vertical-align:top}td:first-child{font-weight:750;color:#1d4836}
+.lead{font-size:11.6pt;max-width:94%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:3.5mm 0}
+.card,.note{padding:4mm;background:#e7efdf;border-radius:3mm}.card p,.note p{font-size:10.3pt}
+.note{margin-top:4mm;background:#f8ebda;border-left:3px solid #d17943;border-radius:0 2mm 2mm 0}
+.hero{display:grid;grid-template-columns:1fr 51mm;gap:5mm;align-items:center;margin:5.5mm 0 4mm}
+.hero img{width:51mm;height:39mm;border-radius:4mm 14mm 4mm 4mm;object-fit:cover;object-position:50% 47%}
+.hero h1{margin:0 0 3mm}.hero p{font-size:11pt}.strip{background:#184936;border-radius:3mm;padding:4mm;display:flex;align-items:center;justify-content:space-around;margin-top:5mm;text-align:center}.strip b{display:block;color:#fffdf7;font:22pt Serif}.strip span{font-size:9pt;color:#e6f4d8}
+.small{font-size:9.6pt}ol{padding:0 0 0 5mm;margin:2mm 0}li{padding-left:1mm;margin:1.8mm 0}li::marker{font-weight:800;color:#aa5328}
+.screen{margin-top:4.5mm;display:grid;grid-template-columns:1.09fr 1fr;align-items:center;gap:5mm}
+.screen img{width:100%;border:1px solid #c0d2bc;border-radius:3mm}.screen p{font-size:10.2pt}
+.compact td{font-size:10.1pt;padding:2.1mm 1.5mm 2.1mm 0}.compact td:first-child{width:29%}
+/* 2026-12-28 · The first print preview pushed the last two notes into
+   the page numbers. Reserve footer clearance and keep commands intact. */
+code{white-space:nowrap}
+article:not(:first-child) h2{margin:4mm 0 1.8mm}
+article:not(:first-child) .note{padding:3mm;margin-top:3mm}
+.screen{grid-template-columns:.85fr 1fr;margin-top:3mm}
+.strip{padding:2mm;margin-top:3mm}
+.compact td{padding:1.6mm 1.5mm 1.6mm 0}
+article:last-child .compact td:first-child{width:27%}
+</style>
+</head>
+<body>
+<article>
+<header><strong><img src="../app/static/images/bowl.svg">Food Rescue Network</strong><span>Local installation</span></header>
+<div class="hero"><div><h1>Run on your laptop</h1>
+<p>Start with a fresh copy of the project. The app runs on your computer with its own MySQL database and fictional records. You can use it offline after setup.</p></div>
+<img src="../app/static/images/harvest.jpg" alt="Volunteer with a crate of vegetables"></div>
+<h2>1 &nbsp; Install the prerequisites</h2>
+<p>Connect to the internet for the first installation. The compiled React interface is included. You need Node.js only to edit and rebuild the React components.</p>
+<div class="pair">
+<div class="card"><h3><a href="https://www.python.org/downloads/">Python 3.11 or newer</a></h3>
+<p>Include pip and venv. Check <code>py -3 --version</code> on Windows or <code>python3 --version</code> on macOS or Linux.</p></div>
+<div class="card"><h3><a href="https://dev.mysql.com/downloads/mysql/8.4.html">MySQL Community Server 8.4</a></h3>
+<p>Install the server and start it on port <b>3306</b>. Save the MySQL root password. Workbench is an optional database viewer.</p></div>
+</div>
+<p class="small">Server installation help &nbsp; <a href="https://dev.mysql.com/doc/refman/8.4/en/windows-installation.html">Windows</a> &nbsp; · &nbsp; <a href="https://dev.mysql.com/doc/refman/8.4/en/macos-installation.html">macOS</a> &nbsp; · &nbsp; <a href="https://dev.mysql.com/doc/refman/8.4/en/linux-installation.html">Linux</a></p>
+<h2>2 &nbsp; Extract the ZIP and start the app</h2>
+<p>Extract <b>Food-Rescue-Network.zip</b> to a writable folder. Open <b>food-rescue-network</b>, the folder containing <code>laptop.py</code>. Use the shortcut or run the command there.</p>
+<table>
+<tr><th>System</th><th>Double-click</th><th>Terminal alternative</th></tr>
+<tr><td>Windows</td><td>Start Food Rescue.cmd</td><td><code>py -3 laptop.py</code></td></tr>
+<tr><td>macOS</td><td>Start Food Rescue.command</td><td><code>python3 laptop.py</code></td></tr>
+<tr><td>Linux</td><td>Use the terminal</td><td><code>python3 laptop.py</code></td></tr>
+</table>
+<h2>3 &nbsp; Enter the MySQL password once</h2>
+<p>The launcher installs Python dependencies, then asks for your local MySQL root password. Typing is hidden. Press Enter. It creates the schemas and users, loads demo data and opens the site. Keep the terminal running.</p>
+<div class="note"><p><b>Ready when you see “Database ready. 100 donations.”</b><br>Open <a href="http://127.0.0.1:5055/">http://127.0.0.1:5055/</a> if your browser did not open. Turn to page 2 for logins.</p></div>
+<footer><span>DBMS · 1BCS303 &nbsp; / &nbsp; 28 December 2026</span><b>01 / 03</b></footer>
+</article>
+<article>
+<header><strong><img src="../app/static/images/bowl.svg">Food Rescue Network</strong><span>First sign-in</span></header>
+<h1>Try both sides of a rescue</h1>
+<p class="lead">The installer generates eleven new logins on your laptop. Each copy uses its own passwords and data, independent of the cloud site.</p>
+<h2>Find the local accounts</h2>
+<p>Leave the server running. Open a second terminal in the extracted folder, or use the login shortcut. Keep the results private. The viewer shows the original passwords only.</p>
+<table>
+<tr><th>System</th><th>Double-click</th><th>Terminal alternative</th></tr>
+<tr><td>Windows</td><td>View Local Logins.cmd</td><td><code>py -3 laptop.py --accounts</code></td></tr>
+<tr><td>macOS</td><td>View Local Logins.command</td><td><code>python3 laptop.py --accounts</code></td></tr>
+<tr><td>Linux</td><td>Use the terminal</td><td><code>python3 laptop.py --accounts</code></td></tr>
+</table>
+<div class="screen"><img src="screenshots/overview.png" alt="Administrator dashboard with donation counts and charts">
+<div><h3><a href="http://127.0.0.1:5055/login">Open the local login page</a></h3>
+<p>Use <b>admin</b> in your regular browser window. Sign in as <b>ngo1</b> in a private window or a different browser profile. These sessions can work on the same donation.</p>
+<p>Use <b>ngo2</b> in a third profile to compete for one offer.</p></div></div>
+<div class="strip"><span><b>20</b>Donors</span><span><b>10</b>NGOs</span><span><b>30</b>Volunteers</span><span><b>100</b>Donations</span><span><b>48</b>Pickups</span></div>
+<h2>Run a short demonstration</h2>
+<ol>
+<li>As <b>admin</b>, post two food items in one donation. Set expiry three hours ahead in IST.</li>
+<li>As <b>ngo1</b>, find the donation, claim it and record pickup using an existing volunteer. Check the donation timeline and report as the administrator.</li>
+<li>In <b>Database Lab</b>, open the concurrency demo. Run competing claims and check that just one transaction commits. The example has its own database.</li>
+</ol>
+<div class="note"><p><b>Stop and restart.</b> Use Ctrl+C to stop Flask. Next time, start MySQL and use the same launcher. Records persist. Post a fresh donation if previous offers have expired.</p></div>
+<footer><span>More examples &nbsp; / &nbsp; docs/DEMO_GUIDE.md</span><b>02 / 03</b></footer>
+</article>
+<article>
+<header><strong><img src="../app/static/images/bowl.svg">Food Rescue Network</strong><span>Support &amp; development</span></header>
+<h1>Checks and troubleshooting</h1>
+<p class="lead">Visit <a href="http://127.0.0.1:5055/healthz">http://127.0.0.1:5055/healthz</a> while the app runs. A response of <code>{"status":"ok"}</code> means Flask can read a required MySQL table.</p>
+<h2>Resolve common issues</h2>
+<table class="compact">
+<tr><th>Symptom</th><th>What to do</th></tr>
+<tr><td>Python missing</td><td>Install Python and reopen the terminal. On Windows, try <code>python laptop.py</code> if <code>py</code> is unavailable.</td></tr>
+<tr><td>MySQL error 2003</td><td>Start the local MySQL service. For a fresh install on port 3307, run <code>python3 laptop.py --mysql-port 3307</code>. Use <code>py -3</code> on Windows.</td></tr>
+<tr><td>MySQL error 1045</td><td>Check the MySQL password. For socket-only Linux root, use a privileged local account that accepts passwords via <code>--setup-user NAME</code>.</td></tr>
+<tr><td>Project already exists</td><td>Use the original folder with its matching <code>.env</code> or a separate MySQL instance. Preserve existing data.</td></tr>
+<tr><td>Port 5055 in use</td><td>Run <code>python3 laptop.py --port 5060</code> and use the printed address. Windows users can replace <code>python3</code> with <code>py -3</code>.</td></tr>
+<tr><td>Setup interrupted</td><td>Rerun from the same folder. Keep <code>.env</code> and <code>.local</code> together.</td></tr>
+</table>
+<h2>Explore the source</h2>
+<table class="compact">
+<tr><td>Flask and React</td><td><code>app/routes/</code> and <code>app/services/</code> handle the web requests and business rules. See <code>app/frontend/</code> for JSX and <code>app/templates/</code> for Jinja pages.</td></tr>
+<tr><td>MySQL</td><td>See <code>database/</code> for SQL objects and queries. The demo data generator is <code>scripts/seed_demo_data.py</code>.</td></tr>
+<tr><td>Project notes</td><td><code>README.md</code> covers manual setup and rebuilding React. In <code>docs/</code>, see the design, ER diagrams, SQL queries, viva questions and test results.</td></tr>
+</table>
+<h2>Run the tests</h2>
+<p>Run from the project folder. The suite clears only its dedicated test schema.</p>
+<pre>Windows       .&#92;.venv&#92;Scripts&#92;python.exe -m pytest -q
+macOS/Linux   .venv/bin/python -m pytest -q</pre>
+<div class="note"><p><b>Share the original ZIP.</b> Keep your installed folder private. It contains the login files and their key. Use only fictional details for this academic demo.</p></div>
+<footer><span>Food Rescue Network &nbsp; / &nbsp; Laptop edition</span><b>03 / 03</b></footer>
+</article>
+</body></html>

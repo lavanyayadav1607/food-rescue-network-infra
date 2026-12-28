@@ -1,0 +1,43 @@
+Generated .env from archive
+Installed food_rescue_network
+Installed food_rescue_network_test
+Installed food_rescue_network_race
+
+Installed demo accounts
+Installed food_rescue_network
+Installed food_rescue_network_test
+Installed food_rescue_network_race
+
+Administrator already exists.
+ Existing business data found. No rows changed.
+
+100 donations, 48 pickups
+Web account posted, claimed and picked up an offer
+
+{
+  "rows": [
+    {
+      "ngo": "NGO A",
+      "connection": 25,
+      "result": "This donation has just been claimed by another organization. Please explore other available food.",
+      "ms": 184.23
+    },
+    {
+      "ngo": "NGO B",
+      "connection": 26,
+      "result": "Committed",
+      "ms": 184.15
+    }
+  ],
+  "pending": 2,
+  "final": [
+    {
+      "donation_id": 1,
+      "status": "CLAIMED",
+      "winner": "NGO B",
+      "claim_id": 1,
+      "claim_status": "ACTIVE"
+    }
+  ],
+  "count": 2
+}

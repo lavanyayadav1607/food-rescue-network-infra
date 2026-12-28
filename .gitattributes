@@ -1,0 +1,4 @@
+# 2026-12-28 · The archive needs executable Unix launchers and native Windows batch line endings.
+*.sh text eol=lf
+*.command text eol=lf
+*.cmd -text whitespace=cr-at-eol

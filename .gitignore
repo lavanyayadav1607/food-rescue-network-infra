@@ -16,5 +16,7 @@ Cloud Accounts.command
 Food-Rescue-Network.zip
 # 2026-12-28 · Separate Git checkouts and assembled laptop builds must never
 # be recursively packed into the portable source archive.
-Repositories/
-build/
+# 2026-12-28 · Anchor this pattern. A case-insensitive Git checkout
+# otherwise ignores the required Python package app/repositories.
+/Repositories/
+/build/

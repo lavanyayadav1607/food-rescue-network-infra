@@ -72,3 +72,9 @@ Checked the macOS shortcut syntax and reviewed three rendered A4 pages. Fresh Wi
 ## 2026-12-28 · Infrastructure verification
 
 The optional [CloudFormation template](../deploy/aws/instance.yaml) passed the AWS ValidateTemplate API syntax check with five input parameters. No stack was created. Resource provisioning, replacement behavior and a full rollout from this template remain untested. The live deployment was provisioned separately.
+
+## 2026-12-28 · Four-component assembly
+
+The three component Git histories were read at the revisions recorded in components.json. The UI's lockfile build reproduced the bundled JavaScript and license notice byte for byte. A local archive assembled from the four repositories passed the [clean installation check](evidence/assembled-install.txt), including real MySQL, negative login, existing schema detection, rerun preservation, two HTTP dashboard logins and 45 standard tests. ZIP path inspection verified the executable macOS scripts and Windows CRLF batch files. Cross-repository links were mapped to local paths for offline use.
+
+The source-to-package comparison revealed that an unanchored Repositories/ ignore pattern also matched the Python app/repositories folder on a case-insensitive Mac. The API commit already contained both Python files. Anchoring the pattern to the workspace root protects the combined source tree too. Assembly from local Git histories and public download from GitHub are separate operations.
